@@ -10,10 +10,10 @@ Autor: Maksim Zubkov, IS25
 
 ### Front-end ehk avalik osa
 
-- [ ] Veebirakendusel on avaleht, kus kuvatakse loomade nimekiri koos piltidega
+- [x] Veebirakendusel on avaleht, kus kuvatakse loomade nimekiri koos piltidega
 - [ ] Loomi saab otsida nime järgi
 - [ ] Loomi saab filtreerida
-- [ ] Looma valimisel kuvatakse tema detailvaade
+- [x] Looma valimisel kuvatakse tema detailvaade
 - [ ] Külastaja saab saata päringu kontaktivormi kaudu
 - [x] Veebirakendus kohandub erinevate ekraanisuurustega
 - [x] Veebivormid sisaldavad kliendipoolset valideerimist
@@ -31,8 +31,8 @@ Autor: Maksim Zubkov, IS25
 ### Tehnilised nõuded
 
 - [x] Veebirakendus kasutab HTML-i, CSS-i ja Bootstrapi
-- [ ] Veebirakendus kasutab PHP-d andmete töötlemiseks
-- [ ] Andmed salvestatakse MySQL andmebaasi
+- [x] Veebirakendus kasutab PHP-d andmete töötlemiseks
+- [x] Andmed salvestatakse MySQL andmebaasi
 - [x] Veebirakendus kohandub erinevate ekraanisuurustega (responsive disain)
 - [x] Veebivormid sisaldavad kliendipoolset valideerimist
 - [ ] Veebirakendus järgib kursuse jooksul õpitud turvalise programmeerimise põhimõtteid

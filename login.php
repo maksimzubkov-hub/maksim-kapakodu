@@ -1,3 +1,7 @@
+<?php
+require_once 'includes/config.php';
+
+?>
 <!doctype html>
 <html lang="et">
 
@@ -16,19 +20,19 @@
     <header class="container">
         <nav class="navbar navbar-expand-lg">
             <div class="container-fluid">
-                <a class="navbar-brand" href="index.html"><img src="assets/images/logo_big.svg" alt="Maksim Käpakodu" width="140"></a>
+                <a class="navbar-brand" href="index.php"><img src="assets/images/logo_big.svg" alt="Maksim Käpakodu" width="140"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#peamenuu"
                     aria-controls="peamenuu" aria-expanded="false" aria-label="Ava menüü">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="peamenuu">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house me-1"></i><strong>Avaleht</strong></a></li>
-                    <li class="nav-item"><a class="nav-link" href="all_animals.html"><i class="fa-solid fa-paw me-1"></i><strong>Kõik loomad</strong></a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fa-solid fa-envelope me-1"></i><strong>Kontakt</strong></a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.php"><i class="fa-solid fa-house me-1"></i><strong>Avaleht</strong></a></li>
+                    <li class="nav-item"><a class="nav-link" href="all_animals.php"><i class="fa-solid fa-paw me-1"></i><strong>Kõik loomad</strong></a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.php"><i class="fa-solid fa-envelope me-1"></i><strong>Kontakt</strong></a></li>
                     </ul>
-                    <a href="login.html" class="btn btn-outline-success me-2"><i class="fa-regular fa-user me-1"></i> Logi sisse</a>
-                    <a href="contact.html" class="btn btn-success">Anneta <i class="fa-solid fa-heart-circle-check"></i></a>
+                    <a href="login.php" class="btn btn-outline-success me-2"><i class="fa-regular fa-user me-1"></i> Logi sisse</a>
+                    <a href="contact.php" class="btn btn-success">Anneta <i class="fa-solid fa-heart-circle-check"></i></a>
                 </div>
             </div>
         </nav>
@@ -48,7 +52,7 @@
                                 <p class="text-muted">Varjupaiga töötajate sisselogimine.</p>
                             </div>
 
-                            <form action="login.html" method="post">
+                            <form action="login.php" method="post">
                                 <div class="mb-3">
                                     <label for="email" class="form-label fw-semibold">E-post</label>
                                     <div class="input-group">
@@ -71,7 +75,7 @@
                                         <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1">
                                         <label class="form-check-label" for="remember">Jäta mind meelde</label>
                                     </div>
-                                    <a href="contact.html" class="text-success text-decoration-none">Unustasid parooli?</a>
+                                    <a href="contact.php" class="text-success text-decoration-none">Unustasid parooli?</a>
                                 </div>
 
                                 <div class="d-grid">
@@ -103,17 +107,17 @@
                     <div class="d-flex gap-3 mt-4">
                         <a href="#" class="btn btn-outline-secondary rounded-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                         <a href="#" class="btn btn-outline-secondary rounded-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="contact.html" class="btn btn-outline-secondary rounded-circle" aria-label="E-post"><i class="fa-regular fa-envelope"></i></a>
+                        <a href="contact.php" class="btn btn-outline-secondary rounded-circle" aria-label="E-post"><i class="fa-regular fa-envelope"></i></a>
                     </div>
                 </div>
 
                 <div class="col-lg-3">
                     <h2 class="h5 fw-bold mb-3">Kiirlingid</h2>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-dark">Avaleht</a></li>
-                        <li class="mb-2"><a href="all_animals.html" class="text-decoration-none text-dark">Kõik loomad</a></li>
-                        <li class="mb-2"><a href="contact.html" class="text-decoration-none text-dark">Kontakt</a></li>
-                        <li><a href="login.html" class="text-decoration-none text-dark">Logi sisse</a></li>
+                        <li class="mb-2"><a href="index.php" class="text-decoration-none text-dark">Avaleht</a></li>
+                        <li class="mb-2"><a href="all_animals.php" class="text-decoration-none text-dark">Kõik loomad</a></li>
+                        <li class="mb-2"><a href="contact.php" class="text-decoration-none text-dark">Kontakt</a></li>
+                        <li><a href="login.php" class="text-decoration-none text-dark">Logi sisse</a></li>
                     </ul>
                 </div>
 
@@ -128,7 +132,7 @@
                 <div class="col-lg-3">
                     <h2 class="h5 fw-bold mb-3">Toeta meid</h2>
                     <p>Sinu annetus aitab meil pakkuda loomadele paremat elu.</p>
-                    <a href="contact.html" class="btn btn-success px-4">Anneta</a>
+                    <a href="contact.php" class="btn btn-success px-4">Anneta</a>
                 </div>
             </div>
 
