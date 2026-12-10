@@ -1,11 +1,84 @@
 <?php
 require_once 'includes/config.php';
 
+$vead = [];
+$nimi = '';
+$email = '';
+$teema = '';
+$sonum = '';
+$teemad = ['Looma adopteerimine', 'Vabatahtlik töö', 'Annetamine', 'Üldine küsimus'];
+
+// Kui kasutaja tuli looma lehelt, on aadressireal looma ID
+$loom_id = filter_input(INPUT_GET, 'loom', FILTER_VALIDATE_INT);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Loeme vormi andmed
+    $nimi = trim($_POST['nimi'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $teema = trim($_POST['teema'] ?? '');
+    $sonum = trim($_POST['sonum'] ?? '');
+    $loom_id = filter_input(INPUT_POST, 'loom_id', FILTER_VALIDATE_INT);
+
+    // Kontrollime andmeid
+    if ($nimi === '') {
+        $vead[] = 'Sisesta oma nimi.';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $vead[] = 'Sisesta korrektne e-posti aadress.';
+    }
+    if (!in_array($teema, $teemad, true)) {
+        $vead[] = 'Vali sõnumi teema.';
+    }
+    if (strlen($sonum) < 10) {
+        $vead[] = 'Sõnum peab olema vähemalt 10 tähemärki pikk.';
+    }
+}
+
+// Kas loom on olemas? Kui ei ole, siis päringut loomaga ei seota.
+$looma_nimi = '';
+if ($loom_id) {
+    $stmt = $conn->prepare("SELECT nimi FROM loomad WHERE id = ?");
+    $stmt->bind_param("i", $loom_id);
+    $stmt->execute();
+    $loom = $stmt->get_result()->fetch_assoc();
+    if ($loom) {
+        $looma_nimi = $loom['nimi'];
+    } else {
+        $loom_id = null;
+    }
+    $stmt->close();
+}
+if (!$loom_id) {
+    $loom_id = null;
+}
+
+// Salvestame sõnumi ettevalmistatud päringuga
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($vead)) {
+    $sql = "INSERT INTO paringud (loom_id, nimi, email, teema, sonum, staatus)
+            VALUES (?, ?, ?, ?, ?, 'uus')";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("issss", $loom_id, $nimi, $email, $teema, $sonum);
+
+    if ($stmt->execute()) {
+        header("Location: contact.php?saadetud=1");
+        exit;
+    }
+    $vead[] = 'Sõnumi salvestamine ebaõnnestus. Proovi uuesti.';
+    $stmt->close();
+}
+
+// Looma lehelt tulles valime teemaks adopteerimise
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $looma_nimi !== '') {
+    $teema = 'Looma adopteerimine';
+}
+
 $leivapuru = [['Kontakt', null]];
 $lehe_pealkiri = 'Kontakt';
 require_once 'includes/header.php';
 ?>
 <?php require_once 'includes/breadcrumbs.php'; ?>
+
         <!-- Contact -->
         <div class="container py-5">
             <div class="mb-5">
@@ -62,30 +135,49 @@ require_once 'includes/header.php';
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-4">
                             <h2 class="fw-bold mb-4">Kirjuta meile</h2>
+
+                            <?php if (!empty($vead)) { ?>
+                                <div class="alert alert-danger">
+                                    <ul class="mb-0">
+                                        <?php foreach ($vead as $viga) { ?>
+                                            <li><?= e($viga) ?></li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
+                            <?php } ?>
+
+                            <?php if (isset($_GET['saadetud'])) { ?>
+                                <div class="alert alert-success">Sõnum saadeti edukalt. Võtame sinuga peagi ühendust!</div>
+                            <?php } ?>
+
+                            <?php if ($looma_nimi !== '') { ?>
+                                <div class="alert alert-info">Päring looma <strong><?= e($looma_nimi) ?></strong> kohta.</div>
+                            <?php } ?>
+
                             <form action="contact.php" method="post">
+                                <input type="hidden" name="loom_id" value="<?= e($loom_id) ?>">
                                 <div class="row mb-3">
                                     <div class="col-md-6">
                                         <label for="nimi" class="form-label fw-semibold">Sinu nimi</label>
-                                        <input type="text" id="nimi" name="nimi" class="form-control" placeholder="Sinu nimi" required>
+                                        <input type="text" id="nimi" name="nimi" class="form-control" maxlength="100" placeholder="Sinu nimi" value="<?= e($nimi) ?>" required>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="email" class="form-label fw-semibold">E-post</label>
-                                        <input type="email" id="email" name="email" class="form-control" placeholder="Sinu e-post" required>
+                                        <input type="email" id="email" name="email" class="form-control" maxlength="100" placeholder="Sinu e-post" value="<?= e($email) ?>" required>
                                     </div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="teema" class="form-label fw-semibold">Teema</label>
                                     <select id="teema" name="teema" class="form-select" required>
                                         <option value="">Vali teema</option>
-                                    <option>Looma adopteerimine</option>
-                                    <option>Vabatahtlik töö</option>
-                                    <option>Annetamine</option>
-                                    <option>Üldine küsimus</option>
+                                        <?php foreach ($teemad as $t) { ?>
+                                            <option<?= $teema === $t ? ' selected' : '' ?>><?= e($t) ?></option>
+                                        <?php } ?>
                                     </select>
                                 </div>
                                 <div class="mb-4">
                                     <label for="sonum" class="form-label fw-semibold">Sõnum</label>
-                                    <textarea id="sonum" name="sonum" class="form-control" rows="5" placeholder="Kirjuta oma sõnum siia..." required></textarea>
+                                    <textarea id="sonum" name="sonum" class="form-control" rows="5" minlength="10" placeholder="Kirjuta oma sõnum siia..." required><?= e($sonum) ?></textarea>
                                 </div>
                                 <button type="submit" class="btn btn-success px-4"><i class="fa-regular fa-paper-plane me-2"></i>Saada sõnum</button>
                             </form>

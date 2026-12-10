@@ -14,7 +14,7 @@ Autor: Maksim Zubkov, IS25
 - [x] Loomi saab otsida nime järgi
 - [x] Loomi saab filtreerida
 - [x] Looma valimisel kuvatakse tema detailvaade
-- [ ] Külastaja saab saata päringu kontaktivormi kaudu
+- [x] Külastaja saab saata päringu kontaktivormi kaudu
 - [x] Veebirakendus kohandub erinevate ekraanisuurustega
 - [x] Veebivormid sisaldavad kliendipoolset valideerimist
 
