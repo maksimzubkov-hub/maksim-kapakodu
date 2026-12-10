@@ -1,0 +1,31 @@
+.hero {
+  height: 500px;
+  background-image: url("../images/banner.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.btn-outline-success {
+  color: #198754 !important;
+}
+
+.btn-outline-success:hover {
+  color: #000 !important;
+}
+
+.kaardi-pilt {
+  height: 220px;
+  object-fit: cover;
+}
+
+.looma-pilt {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+}
+
+.admin-pilt {
+  width: 70px;
+  height: 55px;
+  object-fit: cover;
+}
