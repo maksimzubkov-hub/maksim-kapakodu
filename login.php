@@ -1,5 +1,52 @@
 <?php
+session_start();
 require_once 'includes/config.php';
+
+// Kui kasutaja on juba sisse loginud, suuname ta haldusesse
+if (isset($_SESSION['kasutaja'])) {
+    header("Location: admin/index.php");
+    exit;
+}
+
+$viga = '';
+$email = '';
+
+// Kas POST päring on tehtud
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Võta kasutaja sisestatud e-post ja parool
+    $email = trim($_POST['email'] ?? '');
+    $parool = $_POST['parool'] ?? '';
+
+    if ($email === '' || $parool === '') {
+        $viga = 'Sisesta e-post ja parool.';
+    } else {
+        // Kontrolli, kas kasutaja on olemas andmebaasis
+        $stmt = $conn->prepare("SELECT id, nimi, email, parool, roll FROM tootajad WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $tootaja = $result->fetch_assoc();
+
+        // Kontrolli, kas parool vastab andmebaasis olevale räsile
+        if ($tootaja && password_verify($parool, $tootaja['parool'])) {
+
+            // Salvestame kasutaja andmed sessiooni
+            session_regenerate_id(true);
+            $_SESSION['kasutaja'] = [
+                'id' => $tootaja['id'],
+                'nimi' => $tootaja['nimi'],
+                'roll' => $tootaja['roll']
+            ];
+
+            // Suuname kasutaja admin paneeli
+            header("Location: admin/index.php");
+            exit;
+        } else {
+            $viga = 'Vale e-posti aadress või parool.';
+        }
+    }
+}
 
 $lehe_pealkiri = 'Logi sisse';
 require_once 'includes/header.php';
@@ -16,12 +63,16 @@ require_once 'includes/header.php';
                                 <p class="text-muted">Varjupaiga töötajate sisselogimine.</p>
                             </div>
 
+                            <?php if ($viga !== '') { ?>
+                                <div class="alert alert-danger"><?= e($viga) ?></div>
+                            <?php } ?>
+
                             <form action="login.php" method="post">
                                 <div class="mb-3">
                                     <label for="email" class="form-label fw-semibold">E-post</label>
                                     <div class="input-group">
                                         <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
-                                        <input type="email" id="email" name="email" class="form-control" placeholder="Sinu e-post" required>
+                                        <input type="email" id="email" name="email" class="form-control" placeholder="Sinu e-post" value="<?= e($email) ?>" required>
                                     </div>
                                 </div>
 
