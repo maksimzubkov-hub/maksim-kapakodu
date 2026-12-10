@@ -11,8 +11,8 @@ Autor: Maksim Zubkov, IS25
 ### Front-end ehk avalik osa
 
 - [x] Veebirakendusel on avaleht, kus kuvatakse loomade nimekiri koos piltidega
-- [ ] Loomi saab otsida nime järgi
-- [ ] Loomi saab filtreerida
+- [x] Loomi saab otsida nime järgi
+- [x] Loomi saab filtreerida
 - [x] Looma valimisel kuvatakse tema detailvaade
 - [ ] Külastaja saab saata päringu kontaktivormi kaudu
 - [x] Veebirakendus kohandub erinevate ekraanisuurustega
