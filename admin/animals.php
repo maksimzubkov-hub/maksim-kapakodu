@@ -23,10 +23,35 @@ if ($staatus !== '') {
     $parameetrid[] = $staatus;
 }
 
+// Lehekülgede kaupa kuvamine: 10 looma ühel lehel
+$lehel = 10;
+$leht = filter_input(INPUT_GET, 'leht', FILTER_VALIDATE_INT);
+if (!$leht || $leht < 1) {
+    $leht = 1;
+}
+
+// Loomade koguarv
+$stmt_kokku = $conn->prepare("SELECT COUNT(*) AS kokku FROM loomad" . $where);
+if (!empty($parameetrid)) {
+    $stmt_kokku->bind_param($tyybid, ...$parameetrid);
+}
+$stmt_kokku->execute();
+$kokku = $stmt_kokku->get_result()->fetch_assoc()['kokku'];
+
+$lehti = max(1, (int) ceil($kokku / $lehel));
+if ($leht > $lehti) {
+    $leht = $lehti;
+}
+$algus = ($leht - 1) * $lehel;
+
 $sql_loomad = "SELECT loomad.*, liigid.nimetus AS liik
                FROM loomad
                JOIN liigid ON loomad.liik_id = liigid.id" . $where . "
-               ORDER BY loomad.id DESC";
+               ORDER BY loomad.id DESC
+               LIMIT ?, ?";
+$tyybid .= "ii";
+$parameetrid[] = $algus;
+$parameetrid[] = $lehel;
 
 $stmt = $conn->prepare($sql_loomad);
 if (!empty($parameetrid)) {
@@ -131,8 +156,29 @@ require_once('includes/header.php');
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-white">
-            <small class="text-muted">Loomi kokku: <?= $result->num_rows ?></small>
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <small class="text-muted">
+                <?php if ($kokku > 0) { ?>
+                    Kuvatakse <?= $algus + 1 ?>-<?= min($algus + $lehel, $kokku) ?> kokku <?= $kokku ?> loomast.
+                <?php } else { ?>
+                    Loomi ei leitud.
+                <?php } ?>
+            </small>
+            <nav aria-label="Lehekülgede vahetamine">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item<?= $leht <= 1 ? ' disabled' : '' ?>">
+                        <a class="page-link" href="animals.php?<?= e(http_build_query(['otsi' => $otsi, 'staatus' => $staatus, 'leht' => $leht - 1])) ?>">&laquo;</a>
+                    </li>
+                    <?php for ($i = 1; $i <= $lehti; $i++) { ?>
+                        <li class="page-item<?= $i === $leht ? ' active' : '' ?>">
+                            <a class="page-link" href="animals.php?<?= e(http_build_query(['otsi' => $otsi, 'staatus' => $staatus, 'leht' => $i])) ?>"><?= $i ?></a>
+                        </li>
+                    <?php } ?>
+                    <li class="page-item<?= $leht >= $lehti ? ' disabled' : '' ?>">
+                        <a class="page-link" href="animals.php?<?= e(http_build_query(['otsi' => $otsi, 'staatus' => $staatus, 'leht' => $leht + 1])) ?>">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </div>
 </div>
