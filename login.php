@@ -11,12 +11,17 @@ if (isset($_SESSION['kasutaja'])) {
 $viga = '';
 $email = '';
 
+// Küpsisest salvestatud e-post (Jäta mind meelde)
+$email = $_COOKIE['remember_email'] ?? '';
+$jata_meelde = isset($_COOKIE['remember_email']);
+
 // Kas POST päring on tehtud
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Võta kasutaja sisestatud e-post ja parool
     $email = trim($_POST['email'] ?? '');
     $parool = $_POST['parool'] ?? '';
+    $jata_meelde = !empty($_POST['remember']);
 
     if ($email === '' || $parool === '') {
         $viga = 'Sisesta e-post ja parool.';
@@ -30,6 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Kontrolli, kas parool vastab andmebaasis olevale räsile
         if ($tootaja && password_verify($parool, $tootaja['parool'])) {
+
+            // Jäta mind meelde: e-post küpsisesse 30 päevaks, muidu küpsis kustutatakse
+            if ($jata_meelde) {
+                setcookie("remember_email", $email, time() + (60 * 60 * 24 * 30), "/");
+            } else {
+                setcookie("remember_email", "", time() - 3600, "/");
+            }
 
             // Salvestame kasutaja andmed sessiooni
             session_regenerate_id(true);
@@ -87,7 +99,7 @@ require_once 'includes/header.php';
 
                                 <div class="d-flex justify-content-between align-items-center mb-4">
                                     <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1">
+                                        <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1"<?= $jata_meelde ? ' checked' : '' ?>>
                                         <label class="form-check-label" for="remember">Jäta mind meelde</label>
                                     </div>
                                     <a href="contact.php" class="text-success text-decoration-none">Unustasid parooli?</a>

@@ -1,4 +1,13 @@
 <?php
+// Alustame sessiooni ja kontrollime, kas kasutaja on sisse loginud
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION['kasutaja'])) {
+    header("Location: ../login.php");
+    exit;
+}
+
 $praegune_leht = basename($_SERVER['PHP_SELF']);
 if ($praegune_leht === 'animal_edit.php') {
     $praegune_leht = 'animals.php';
@@ -40,7 +49,7 @@ $admin_menuu = [
                     <?php } ?>
                     <li class="nav-item"><a class="nav-link" href="../index.php" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Vaata veebilehte</a></li>
                 </ul>
-                <span class="navbar-text me-3"><i class="fa-solid fa-user-shield text-success me-1"></i> Administraator</span>
+                <span class="navbar-text me-3"><i class="fa-solid fa-user-shield text-success me-1"></i> Tere, <?= e($_SESSION['kasutaja']['nimi']) ?>!</span>
                 <a href="logout.php" class="btn btn-outline-danger"><i class="fa-solid fa-right-from-bracket me-2"></i> Logi välja</a>
             </div>
         </div>

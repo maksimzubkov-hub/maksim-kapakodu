@@ -20,13 +20,13 @@ Autor: Maksim Zubkov, IS25
 
 ### Back-end ehk haldus
 
-- [ ] Administraator saab sisse logida
-- [ ] Administraator saab hallata loomade andmeid (lisada, muuta ja kustutada CRUD)
+- [x] Administraator saab sisse logida
+- [x] Administraator saab hallata loomade andmeid (lisada, muuta ja kustutada CRUD)
 - [ ] Administraator saab hallata liikide andmeid
 - [ ] Administraator saab hallata tõugude andmeid
 - [ ] Administraator saab hallata kasutajate andmeid
 - [ ] Administraator saab hallata saabunud kontaktipäringuid
-- [ ] Administraator näeb veebirakenduse statistikat
+- [x] Administraator näeb veebirakenduse statistikat
 
 ### Tehnilised nõuded
 
@@ -35,7 +35,7 @@ Autor: Maksim Zubkov, IS25
 - [x] Andmed salvestatakse MySQL andmebaasi
 - [x] Veebirakendus kohandub erinevate ekraanisuurustega (responsive disain)
 - [x] Veebivormid sisaldavad kliendipoolset valideerimist
-- [ ] Veebirakendus järgib kursuse jooksul õpitud turvalise programmeerimise põhimõtteid
+- [x] Veebirakendus järgib kursuse jooksul õpitud turvalise programmeerimise põhimõtteid
 - [x] Lähtekood on korrektselt struktureeritud ja loetav
 - [x] Projekt on hallatud Gitiga ja üles laaditud GitHubi
 - [x] Projekt sisaldab ajakohast README.md faili

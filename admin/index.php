@@ -44,7 +44,7 @@ require_once('includes/header.php');
 ?>
 
 <div class="container py-4">
-    <h1 class="fw-bold mb-2">Tere tulemast!</h1>
+    <h1 class="fw-bold mb-2">Tere, <?= e($_SESSION['kasutaja']['nimi']) ?>!</h1>
     <p class="text-muted mb-5">Ülevaade varjupaiga tegevusest.</p>
 
     <!-- Stat -->

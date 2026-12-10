@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Lisa loom ettevalmistatud päringuga
     if (empty($vead)) {
-        $tootaja_id = 1; // hiljem sisseloginud töötaja ID
+        $tootaja_id = $_SESSION['kasutaja']['id']; // sisseloginud töötaja
         $sunnikuupaev_db = $sunnikuupaev === '' ? null : $sunnikuupaev;
 
         $sql = "INSERT INTO loomad (liik_id, toug_id, tootaja_id, nimi, sugu, vanus, sunnikuupaev, suurus, varvus,
